@@ -7,20 +7,19 @@ const cardValues = ["🍒", "🍌", "🥝", "🍓", "🍉", "🥭", "🍇", "�
 //https://emojipedia.org/tangerine
 
 function App() {
-  // const [count, setCount] = useState(0)
   const [cards, setCards] = useState([]);
 
   const initialiseGame = () => {
     // Shuffle the cards
 
-    const finalCards = cardValues.map((value, index) => {
-      {
-        id; index,
+    const finalCards = cardValues.map((value, index) => ({
+      
+        "id": index,
         value,
-        isFlipped; false,
-        isMatched; false
-      }
-    });
+        "isFlipped": false,
+        "isMatched": false,
+      
+    }));
 
     setCards(finalCards);
   };
@@ -29,14 +28,23 @@ function App() {
     initialiseGame();
   }, []);
 
+  const handleCardClick = (card) => {
+    console.log(card);
+    // Don't allow clicking if the card is already flipped or matched
+
+    if (card.isFlipped || card.isMatched) {
+      return;
+    }
+  }
+
   return (
     <>
       <div className="app">
         <GameHeader score="2" moves="2"/>
 
         <div className="cards-grid">
-          {cardValues.map((card, index) =>
-            <Card key={index} card={card} />
+          {cards.map((card) =>
+            <Card key={card.id} card={card} onClick={handleCardClick} />
           )}
         </div>
       </div>
